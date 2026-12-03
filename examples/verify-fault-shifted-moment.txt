@@ -1,0 +1,40 @@
+Engineering Verification Lab: a beam solver checked against closed-form references
+
+DELIBERATE FAULT shifted-moment: the solver samples the bending moment half a cell to the left of each node, an indexing slip.
+
+Case R1: steel rail of a fictional equipment skid (MODEL values), simply supported
+  span 0.800 m, square hollow section 20 x 20 x 2 mm, EI 1574.4 N m^2
+  point loads 300 N at 0.200 m and 180 N at 0.560 m; self-weight 11.09 N/m
+
+Grid study: largest error at the 21 stations that every grid shares
+     N   h [mm]   max deflection [mm]   max error [mm]   relative error   observed order
+    20     40.0               2.41253        4.164e-02        1.735e-02   –
+    40     20.0               2.40775        2.168e-02        9.030e-03   0.942 (h ratio 2.0)
+   100      8.0               2.40383        8.878e-03        3.698e-03   0.974 (h ratio 2.5)
+
+Checks
+  PASS  V1   Zero load gives zero deflection
+              largest |w| = 0 m, must be exactly 0
+  PASS  V2   Central point load matches P L^3 / (48 EI) at midspan
+              relative error 1.00e-04 on N = 100, tolerance 1e-03
+  FAIL  V3   Rail R1 matches the closed-form superposition
+              relative error 3.70e-03 on N = 100, tolerance 1e-03
+  FAIL  V4   Observed order of convergence is 2
+              observed 0.942, 0.974, expected 2 ± 0.1
+  PASS  V5   Doubling every load doubles every deflection
+              largest relative difference 0.0e+00, tolerance 1e-12
+  PASS  V6   Doubling the bending stiffness halves every deflection
+              largest relative difference 0.0e+00, tolerance 1e-12
+  PASS  V7   10% more load on the first foot increases the deflection everywhere
+              99 of 99 interior nodes deflect more
+  FAIL  V8   A central load gives a symmetric deflection
+              largest relative difference to the mirror image 7.5e-03, tolerance 1e-12
+  PASS  V9   Statics: the bending moment closes to zero at the right support
+              M(L) = 6.4e-14 N m with reactions 283.44 N and 205.44 N
+  PASS  V10  Invalid inputs are refused with a reason
+              7 of 7 refused
+  PASS  V11  Exported results read back unchanged
+              101 rows of deflection_N100.csv read back, values identical: True
+
+Result: 3 of 11 checks fail (V3, V4, V8). Exit status 1.
+Exports in out/: grid_study.csv, deflection_N100.csv, checks.csv

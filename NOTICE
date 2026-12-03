@@ -1,0 +1,8 @@
+Engineering Verification Lab
+Copyright 2026 Gandolfi Insight, Pratteln, Switzerland
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Rail R1, the equipment skid and every load and dimension of the case are fictional MODEL values.
+The governing relation follows MIT OpenCourseWare 2.080J Structural Mechanics, Lecture 5; the
+closed-form deflections are the standard textbook formulas for a simply supported beam.

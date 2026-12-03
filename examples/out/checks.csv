@@ -1,0 +1,12 @@
+id,check,status,detail
+V1,Zero load gives zero deflection,PASS,"largest |w| = 0 m, must be exactly 0"
+V2,Central point load matches P L^3 / (48 EI) at midspan,PASS,"relative error 2.00e-04 on N = 100, tolerance 1e-03"
+V3,Rail R1 matches the closed-form superposition,PASS,"relative error 1.58e-04 on N = 100, tolerance 1e-03"
+V4,Observed order of convergence is 2,PASS,"observed 2.000, 2.000, expected 2 ± 0.1"
+V5,Doubling every load doubles every deflection,PASS,"largest relative difference 0.0e+00, tolerance 1e-12"
+V6,Doubling the bending stiffness halves every deflection,PASS,"largest relative difference 0.0e+00, tolerance 1e-12"
+V7,10% more load on the first foot increases the deflection everywhere,PASS,99 of 99 interior nodes deflect more
+V8,A central load gives a symmetric deflection,PASS,"largest relative difference to the mirror image 5.3e-15, tolerance 1e-12"
+V9,Statics: the bending moment closes to zero at the right support,PASS,M(L) = 6.4e-14 N m with reactions 283.44 N and 205.44 N
+V10,Invalid inputs are refused with a reason,PASS,7 of 7 refused
+V11,Exported results read back unchanged,PASS,"101 rows of deflection_N100.csv read back, values identical: True"

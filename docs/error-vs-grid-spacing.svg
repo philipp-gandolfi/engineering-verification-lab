@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Error against grid spacing</title>
+<desc id="chart-desc">Log-log plot of the largest deflection error of rail R1 against the grid spacing for three grids. The correct solver falls with slope 2, the deliberate shifted-moment fault with slope 1.</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .ink { fill: #191919; }
+  .ink-2 { fill: #666666; }
+  .grid { stroke: #e7e7e7; stroke-width: 1; }
+  .axis { stroke: #c2c2c2; stroke-width: 1; }
+  .s1 { stroke: #257de0; } .s1-fill { fill: #257de0; }
+  .s2 { stroke: #f47230; } .s2-fill { fill: #f47230; }
+  .ring { stroke: #ffffff; stroke-width: 2; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .title { font-size: 16px; font-weight: 600; }
+  .small { font-size: 12px; }
+  .tick { font-size: 12px; font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ink { fill: #efefef; }
+    .ink-2 { fill: #9c9c9c; }
+    .grid { stroke: #303030; }
+    .axis { stroke: #474747; }
+    .s1 { stroke: #338ced; } .s1-fill { fill: #338ced; }
+    .s2 { stroke: #e76624; } .s2-fill { fill: #e76624; }
+    .ring { stroke: #191919; }
+  }
+</style>
+<rect class="surface" x="0" y="0" width="720" height="440" rx="8"/>
+<text class="ink title" x="24" y="34">Error against grid spacing</text>
+<text class="ink-2 small" x="24" y="54">Largest deflection error of rail R1 at the 21 stations every grid shares, log-log axes</text>
+<line class="line s1" x1="24" y1="76" x2="42" y2="76"/>
+<circle class="s1-fill ring" cx="33" cy="76" r="4"/>
+<text class="ink-2 small" x="50" y="80">Solver</text>
+<line class="line s2" x1="120" y1="76" x2="138" y2="76"/>
+<circle class="s2-fill ring" cx="129" cy="76" r="4"/>
+<text class="ink-2 small" x="146" y="80">Deliberate fault: moment sampled half a cell off</text>
+<line class="grid" x1="84" y1="376.0" x2="524" y2="376.0"/>
+<text class="ink-2 tick" x="76" y="380.0" text-anchor="end">0.0001</text>
+<line class="grid" x1="84" y1="282.7" x2="524" y2="282.7"/>
+<text class="ink-2 tick" x="76" y="286.7" text-anchor="end">0.001</text>
+<line class="grid" x1="84" y1="189.3" x2="524" y2="189.3"/>
+<text class="ink-2 tick" x="76" y="193.3" text-anchor="end">0.01</text>
+<line class="grid" x1="84" y1="96.0" x2="524" y2="96.0"/>
+<text class="ink-2 tick" x="76" y="100.0" text-anchor="end">0.1</text>
+<line class="grid" x1="84.0" y1="96" x2="84.0" y2="376"/>
+<text class="ink-2 tick" x="84.0" y="394" text-anchor="middle">5</text>
+<line class="grid" x1="216.5" y1="96" x2="216.5" y2="376"/>
+<text class="ink-2 tick" x="216.5" y="394" text-anchor="middle">10</text>
+<line class="grid" x1="348.9" y1="96" x2="348.9" y2="376"/>
+<text class="ink-2 tick" x="348.9" y="394" text-anchor="middle">20</text>
+<line class="grid" x1="524.0" y1="96" x2="524.0" y2="376"/>
+<text class="ink-2 tick" x="524.0" y="394" text-anchor="middle">50</text>
+<line class="axis" x1="84" y1="376" x2="524" y2="376"/>
+<text class="ink-2 small" x="304.0" y="422" text-anchor="middle">Grid spacing h [mm]</text>
+<text class="ink-2 small" transform="translate(22 236.0) rotate(-90)" text-anchor="middle">Largest error [mm]</text>
+<path class="line s2" d="M481.4,131.5 L348.9,158.0 L173.8,194.2"/>
+<circle class="s2-fill ring" cx="481.4" cy="131.5" r="5"><title>Shifted-moment fault: N = 20, h = 40.0 mm, largest error 4.164e-02 mm</title></circle>
+<circle class="s2-fill ring" cx="348.9" cy="158.0" r="5"><title>Shifted-moment fault: N = 40, h = 20.0 mm, largest error 2.168e-02 mm</title></circle>
+<circle class="s2-fill ring" cx="173.8" cy="194.2" r="5"><title>Shifted-moment fault: N = 100, h = 8.0 mm, largest error 8.878e-03 mm</title></circle>
+<path class="line s1" d="M481.4,191.4 L348.9,247.6 L173.8,321.9"/>
+<circle class="s1-fill ring" cx="481.4" cy="191.4" r="5"><title>Solver: N = 20, h = 40.0 mm, largest error 9.508e-03 mm</title></circle>
+<circle class="s1-fill ring" cx="348.9" cy="247.6" r="5"><title>Solver: N = 40, h = 20.0 mm, largest error 2.377e-03 mm</title></circle>
+<circle class="s1-fill ring" cx="173.8" cy="321.9" r="5"><title>Solver: N = 100, h = 8.0 mm, largest error 3.803e-04 mm</title></circle>
+<text class="ink small" x="493.4" y="189.4">solver</text>
+<text class="ink-2 small" x="493.4" y="205.4">observed order 2.00</text>
+<text class="ink small" x="493.4" y="129.5">fault</text>
+<text class="ink-2 small" x="493.4" y="145.5">observed order 0.94 to 0.97</text>
+</svg>
